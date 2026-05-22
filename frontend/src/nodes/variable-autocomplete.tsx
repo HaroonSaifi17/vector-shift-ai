@@ -33,8 +33,8 @@ export function VariableAutocomplete({
           className={cn(
             'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-xs/relaxed outline-none transition-colors',
             index === safeIndex
-              ? 'bg-accent text-accent-foreground'
-              : 'text-popover-foreground hover:bg-accent hover:text-accent-foreground',
+              ? 'bg-indigo-100 text-accent-foreground'
+              : 'text-popover-foreground hover:bg-indigo-100 hover:text-accent-foreground',
           )}
           onMouseDown={(e) => {
             e.preventDefault();
@@ -42,9 +42,9 @@ export function VariableAutocomplete({
             onSelect(variable);
           }}
         >
-          <VariableIcon className="size-3 shrink-0 text-muted-foreground" />
+          <VariableIcon className="size-3 shrink-0 text-indigo-500" />
           <span className="font-medium">{variable.variableName}</span>
-          <span className="ml-auto text-[10px] text-muted-foreground">
+          <span className="ml-auto text-[10px] text-indigo-500">
             {variable.nodeType}
           </span>
         </button>

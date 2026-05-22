@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { useStore } from './store';
-import { CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { CheckCircle, XCircle, Loader2, Play } from 'lucide-react';
 
 type PipelineResult = {
   num_nodes: number;
@@ -39,6 +39,7 @@ export function SubmitButton() {
   const mutation = useMutation({
     mutationFn: parsePipeline,
     onSuccess: () => setOpen(true),
+    onError: () => setOpen(true),
   });
 
   const handleSubmit = () => {
@@ -49,14 +50,14 @@ export function SubmitButton() {
 
   return (
     <>
-      <div className="flex items-center justify-center p-4">
-        <Button onClick={handleSubmit} disabled={mutation.isPending}>
-          {mutation.isPending && (
-            <Loader2 className="animate-spin" aria-hidden="true" />
-          )}
-          {mutation.isPending ? 'Analyzing...' : 'Submit'}
-        </Button>
-      </div>
+      <Button onClick={handleSubmit} disabled={mutation.isPending}>
+        {mutation.isPending ? (
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+        ) : (
+          <Play className="mr-2 h-4 w-4" aria-hidden="true" />
+        )}
+        {mutation.isPending ? 'Analyzing...' : 'Run Pipeline'}
+      </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent showCloseButton={false}>

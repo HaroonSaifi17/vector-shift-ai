@@ -1,15 +1,14 @@
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { Position } from '@xyflow/react';
 import type { NodeProps } from '@xyflow/react';
-import type { ChangeEvent, KeyboardEvent } from 'react';
 import { BaseNode } from './base-node';
 import type { HandleConfig } from './base-node';
 import { Label } from '@/components/ui/label';
-import { useStore } from '@/store';
-import { VariableAutocomplete } from './variable-autocomplete';
+import { useStore, type VariableInfo } from '@/store';
+import { FileText, Wand2, Plus, Maximize2 } from 'lucide-react';
+import { VariableInput } from './variable-input';
 
 const VAR_PATTERN = /\{\{(\w+)\}\}/g;
-const INCOMPLETE_PATTERN = /\{\{(\w*)$/;
 
 function extractVariableReferences(text: string): string[] {
   const vars: string[] = [];
@@ -23,44 +22,29 @@ function extractVariableReferences(text: string): string[] {
   return vars;
 }
 
-export function TextNode({ id, data }: NodeProps) {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+export function TextNode({ id, data, selected }: NodeProps) {
   const [currText, setCurrText] = useState<string>(
     (data?.text as string) || '',
   );
+
   const [variableName, setVariableName] = useState<string>(
     (data?.variableName as string) || 'text',
   );
-  const [showAutocomplete, setShowAutocomplete] = useState(false);
-  const [autoCompleteFilter, setAutoCompleteFilter] = useState('');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [editingLabel, setEditingLabel] = useState(false);
 
   const updateNodeField = useStore((s) => s.updateNodeField);
   const addAutoEdge = useStore((s) => s.addAutoEdge);
   const removeAutoEdge = useStore((s) => s.removeAutoEdge);
 
-  const currentVariablesStr = useStore((s) => JSON.stringify(s.getAvailableVariables(id)));
-  const currentVariables = useMemo(() => JSON.parse(currentVariablesStr), [currentVariablesStr]);
-
-  useEffect(() => {
-    updateNodeField(id, 'text', currText);
-  }, [currText, id, updateNodeField]);
-
   useEffect(() => {
     updateNodeField(id, 'variableName', variableName);
   }, [variableName, id, updateNodeField]);
 
-  const autoResize = useCallback(() => {
-    const ta = textareaRef.current;
-    if (!ta) return;
-    ta.style.height = 'auto';
-    ta.style.height = `${ta.scrollHeight}px`;
-  }, []);
+  const currentVariablesStr = useStore((s) => JSON.stringify(s.getAvailableVariables(id)));
+  const currentVariables = useMemo<VariableInfo[]>(() => JSON.parse(currentVariablesStr), [currentVariablesStr]);
 
   useEffect(() => {
-    autoResize();
-  }, [currText, autoResize]);
+    updateNodeField(id, 'text', currText);
+  }, [currText, id, updateNodeField]);
 
   const referencedVars = useMemo(() => extractVariableReferences(currText), [currText]);
 
@@ -96,7 +80,6 @@ export function TextNode({ id, data }: NodeProps) {
       }
     }
 
-    // Remove old edges that don't match the new connections
     for (const [varName, prevConn] of Object.entries(prev)) {
       const currConn = currentConns[varName];
       if (!currConn || currConn.nodeId !== prevConn.nodeId || currConn.handleId !== prevConn.handleId) {
@@ -104,7 +87,6 @@ export function TextNode({ id, data }: NodeProps) {
       }
     }
 
-    // Add new edges
     for (const [varName, currConn] of Object.entries(currentConns)) {
       const prevConn = prev[varName];
       if (!prevConn || currConn.nodeId !== prevConn.nodeId || currConn.handleId !== prevConn.handleId) {
@@ -115,156 +97,37 @@ export function TextNode({ id, data }: NodeProps) {
     prevConnectionsRef.current = currentConns;
   }, [referencedVars, currentVariables, id, addAutoEdge, removeAutoEdge]);
 
-  const insertVariable = useCallback(
-    (variable: (typeof currentVariables)[number]) => {
-      const ta = textareaRef.current;
-      if (!ta) return;
-      const start = ta.selectionStart;
-      const before = currText.slice(0, start);
-      const after = currText.slice(start);
-      const match = before.match(INCOMPLETE_PATTERN);
-      if (!match) return;
-      const replaceStart = start - match[0].length;
-      const newText =
-        currText.slice(0, replaceStart) +
-        `{{${variable.variableName}}}` +
-        after;
-      setCurrText(newText);
-      setShowAutocomplete(false);
-      setAutoCompleteFilter('');
-      setActiveIndex(0);
-    },
-    [currText],
-  );
-
-  const handleChange = useCallback(
-    (e: ChangeEvent<HTMLTextAreaElement>) => {
-      const value = e.target.value;
-      setCurrText(value);
-
-      const cursorPos = e.target.selectionStart;
-      const textBeforeCursor = value.slice(0, cursorPos);
-      const match = textBeforeCursor.match(INCOMPLETE_PATTERN);
-
-      if (match) {
-        setAutoCompleteFilter(match[1] || '');
-        setShowAutocomplete(true);
-        setActiveIndex(0);
-      } else {
-        setShowAutocomplete(false);
-        setAutoCompleteFilter('');
-        setActiveIndex(0);
-      }
-    },
-    [],
-  );
-
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLTextAreaElement>) => {
-      if (!showAutocomplete) return;
-
-      const filtered = autoCompleteFilter
-        ? currentVariables.filter((v) =>
-            v.variableName.toLowerCase().includes(autoCompleteFilter.toLowerCase()),
-          )
-        : currentVariables;
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setActiveIndex((prev) => Math.min(filtered.length - 1, prev + 1));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setActiveIndex((prev) => Math.max(0, prev - 1));
-      } else if (e.key === 'Enter' || e.key === 'Tab') {
-        e.preventDefault();
-        if (filtered.length > 0 && filtered[activeIndex]) {
-          insertVariable(filtered[activeIndex]);
-        }
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        setShowAutocomplete(false);
-      }
-    },
-    [showAutocomplete, autoCompleteFilter, currentVariables, activeIndex, insertVariable],
-  );
-
-  const handleLabelDoubleClick = useCallback(() => {
-    setEditingLabel(true);
-  }, []);
-
-  const handleLabelBlur = useCallback(() => {
-    setEditingLabel(false);
-  }, []);
-
-  const handleLabelKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === 'Enter') {
-        setEditingLabel(false);
-      }
-    },
-    [],
-  );
-
-  const handleSelectAutocomplete = useCallback(
-    (variable: (typeof currentVariables)[number]) => {
-      insertVariable(variable);
-    },
-    [insertVariable],
-  );
-
   return (
     <BaseNode
       title="Text"
+      icon={<FileText className="size-4" />}
       handles={handles}
-      className="min-w-56"
+      className="w-64"
+      selected={selected}
     >
+      <div className="rounded-md border border-indigo-100 bg-indigo-50/50 p-2 text-xs text-indigo-700 break-words whitespace-normal">
+        Accepts Text from upstream nodes and allows you to write additional text / concatenate different texts to pass to downstream nodes.
+      </div>
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          {editingLabel ? (
+          <Label className="text-xs text-indigo-900 font-semibold">Text *</Label>
+          <div className="flex items-center gap-1 text-indigo-500">
+            <Wand2 className="size-3.5" />
+            <Plus className="size-3.5" />
+            <Maximize2 className="size-3.5" />
             <input
-              className="h-5 w-20 rounded border border-input bg-transparent px-1 text-[10px] text-foreground outline-none focus-visible:border-ring"
+              className="w-14 rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 outline-none border border-transparent focus:border-indigo-300 text-center"
               value={variableName}
               onChange={(e) => setVariableName(e.target.value)}
-              onBlur={handleLabelBlur}
-              onKeyDown={handleLabelKeyDown}
-              autoFocus
             />
-          ) : (
-            <Label
-              className="cursor-pointer select-none rounded px-0.5 transition-colors hover:bg-accent/50"
-              onDoubleClick={handleLabelDoubleClick}
-              title="Double-click to rename variable"
-            >
-              {variableName}
-            </Label>
-          )}
+          </div>
         </div>
-        <div className="relative">
-          <textarea
-            ref={textareaRef}
-            value={currText}
-            onChange={handleChange}
-            onKeyDown={handleKeyDown}
-            onBlur={() => setTimeout(() => setShowAutocomplete(false), 200)}
-            onFocus={(e) => {
-              const textBeforeCursor = e.target.value.slice(0, e.target.selectionStart);
-              if (textBeforeCursor.match(INCOMPLETE_PATTERN)) {
-                setShowAutocomplete(true);
-              }
-            }}
-            placeholder="Type {{ to reference variables..."
-            rows={1}
-            className="min-h-14 w-full resize-none rounded-md border border-input bg-input/20 px-2 py-1.5 text-xs/relaxed transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
-          />
-          {showAutocomplete && (
-            <VariableAutocomplete
-              filter={autoCompleteFilter}
-              variables={currentVariables}
-              onSelect={handleSelectAutocomplete}
-              activeIndex={activeIndex}
-            />
-          )}
-        </div>
+        <VariableInput 
+          id={id}
+          value={currText}
+          onChange={(val) => setCurrText(val)}
+          placeholder='Type "{{" to utilize variables' 
+        />
       </div>
     </BaseNode>
   );
