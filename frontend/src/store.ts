@@ -4,10 +4,17 @@ import {
   applyNodeChanges,
   applyEdgeChanges,
   MarkerType,
-} from 'reactflow';
-import type { Node, Edge, OnNodesChange, OnEdgesChange, OnConnect } from 'reactflow';
+} from '@xyflow/react';
+import type { Node, Edge, OnNodesChange, OnEdgesChange, OnConnect } from '@xyflow/react';
 
 export type NodeData = Record<string, unknown>;
+
+export interface VariableInfo {
+  nodeId: string;
+  variableName: string;
+  handleId: string;
+  nodeType: string;
+}
 
 interface StoreState {
   nodes: Node<NodeData>[];
@@ -19,6 +26,9 @@ interface StoreState {
   onEdgesChange: OnEdgesChange;
   onConnect: OnConnect;
   updateNodeField: (nodeId: string, fieldName: string, fieldValue: unknown) => void;
+  getAvailableVariables: (excludeNodeId?: string) => VariableInfo[];
+  addAutoEdge: (sourceNodeId: string, sourceHandleId: string, targetNodeId: string, targetHandleId: string) => void;
+  removeAutoEdge: (targetNodeId: string, targetHandleId: string) => void;
 }
 
 export const useStore = create<StoreState>((set, get) => ({
@@ -61,6 +71,72 @@ export const useStore = create<StoreState>((set, get) => ({
         }
         return node;
       }),
+    });
+  },
+  getAvailableVariables: (excludeNodeId) => {
+    const { nodes } = get();
+    const variables: VariableInfo[] = [];
+
+    for (const node of nodes) {
+      if (excludeNodeId && node.id === excludeNodeId) continue;
+
+      const type = node.type;
+      let variableName: string | null = null;
+      let handleId: string | null = null;
+
+      if (type === 'customInput') {
+        variableName = (node.data?.inputName as string) || node.id.replace('customInput-', 'input_');
+        handleId = `${node.id}-value`;
+      } else if (type === 'llm') {
+        variableName = 'response';
+        handleId = `${node.id}-response`;
+      } else if (type === 'text') {
+        variableName = 'text';
+        handleId = `${node.id}-output`;
+      }
+
+      if (variableName && handleId && type) {
+        variables.push({
+          nodeId: node.id,
+          variableName,
+          handleId,
+          nodeType: type,
+        });
+      }
+    }
+
+    return variables;
+  },
+  addAutoEdge: (sourceNodeId, sourceHandleId, targetNodeId, targetHandleId) => {
+    const { edges } = get();
+    const exists = edges.some(
+      (e) =>
+        e.source === sourceNodeId &&
+        e.target === targetNodeId &&
+        e.sourceHandle === sourceHandleId &&
+        e.targetHandle === targetHandleId,
+    );
+    if (exists) return;
+
+    const edgeId = `auto-${sourceNodeId}-${targetNodeId}-${targetHandleId}`;
+    set({
+      edges: addEdge({
+        id: edgeId,
+        source: sourceNodeId,
+        target: targetNodeId,
+        sourceHandle: sourceHandleId,
+        targetHandle: targetHandleId,
+        type: 'smoothstep',
+        animated: true,
+        markerEnd: { type: MarkerType.Arrow, height: 20, width: 20 },
+      }, edges),
+    });
+  },
+  removeAutoEdge: (targetNodeId, targetHandleId) => {
+    set({
+      edges: get().edges.filter(
+        (e) => !(e.target === targetNodeId && e.targetHandle === targetHandleId),
+      ),
     });
   },
 }));

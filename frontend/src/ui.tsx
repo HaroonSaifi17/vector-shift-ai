@@ -1,14 +1,12 @@
-import { useState, useRef, useCallback } from 'react';
-import ReactFlow, { Controls, Background, MiniMap, ConnectionLineType } from 'reactflow';
-import type { ReactFlowInstance } from 'reactflow';
+import { useState, useCallback } from 'react';
+import { ReactFlow, Controls, Background, MiniMap, ConnectionLineType } from '@xyflow/react';
+import type { ReactFlowInstance } from '@xyflow/react';
 import { useStore } from './store';
 import { useShallow } from 'zustand/react/shallow';
 import { InputNode } from './nodes/inputNode';
 import { LLMNode } from './nodes/llmNode';
 import { OutputNode } from './nodes/outputNode';
 import { TextNode } from './nodes/textNode';
-
-import 'reactflow/dist/style.css';
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
@@ -31,7 +29,6 @@ const selector = (state: ReturnType<typeof useStore.getState>) => ({
 });
 
 export function PipelineUI() {
-  const reactFlowWrapper = useRef<HTMLDivElement>(null);
   const [reactFlowInstance, setReactFlowInstance] = useState<ReactFlowInstance | null>(null);
   const { nodes, edges, getNodeID, addNode, onNodesChange, onEdgesChange, onConnect } = useStore(
     useShallow(selector),
@@ -80,7 +77,7 @@ export function PipelineUI() {
   }, []);
 
   return (
-    <div ref={reactFlowWrapper} style={{ width: '100vw', height: '70vh' }}>
+    <div className="flex-1">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -97,8 +94,8 @@ export function PipelineUI() {
         connectionLineType={ConnectionLineType.SmoothStep}
       >
         <Background color="#aaa" gap={gridSize} />
-        <Controls />
-        <MiniMap />
+        <Controls className="pipeline-controls" />
+        <MiniMap position="bottom-left" />
       </ReactFlow>
     </div>
   );

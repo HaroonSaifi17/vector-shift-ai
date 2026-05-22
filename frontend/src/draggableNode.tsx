@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react';
+import { cn } from '@/lib/utils';
 
 interface DraggableNodeProps {
   type: string;
@@ -14,23 +15,14 @@ export function DraggableNode({ type, label }: DraggableNodeProps) {
 
   return (
     <div
-      className={type}
+      className={cn(
+        'flex cursor-grab flex-col items-center justify-center rounded-lg bg-muted px-4 py-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground',
+        type,
+      )}
       onDragStart={(event) => onDragStart(event, type)}
-      onDragEnd={(event) => (event.currentTarget.style.cursor = 'grab')}
-      style={{
-        cursor: 'grab',
-        minWidth: '80px',
-        height: '60px',
-        display: 'flex',
-        alignItems: 'center',
-        borderRadius: '8px',
-        backgroundColor: '#1C2536',
-        justifyContent: 'center',
-        flexDirection: 'column',
-      }}
       draggable
     >
-      <span style={{ color: '#fff' }}>{label}</span>
+      <span>{label}</span>
     </div>
   );
 }
