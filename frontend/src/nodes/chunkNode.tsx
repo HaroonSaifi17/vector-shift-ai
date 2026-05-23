@@ -39,9 +39,6 @@ export function ChunkNode({ id, data, selected }: NodeProps) {
       selected={selected}
       className="w-64"
     >
-      <div className="rounded-md border border-indigo-100 bg-indigo-50/50 p-2 text-xs text-indigo-700">
-        Splits text into chunks of specified size with optional overlap.
-      </div>
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <Label className="text-xs text-indigo-900 font-semibold">Text</Label>
