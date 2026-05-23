@@ -1,43 +1,29 @@
-import { useState, useEffect } from 'react';
-import { Position } from '@xyflow/react';
-import type { NodeProps } from '@xyflow/react';
-import { BaseNode } from './base-node';
-import { Label } from '@/components/ui/label';
-import { useStore } from '@/store';
-import { Scissors } from 'lucide-react';
-import { VariableInput } from './variable-input';
+import { Position } from "@xyflow/react";
+import type { NodeProps } from "@xyflow/react";
+import { BaseNode } from "./base-node";
+import { Label } from "@/components/ui/label";
+import { useNodeField } from "@/hooks/use-node-field";
+import { Scissors } from "lucide-react";
+import { VariableInput } from "./variable-input";
 
 export function ChunkNode({ id, data, selected }: NodeProps) {
-  const updateNodeField = useStore((s) => s.updateNodeField);
-  const [text, setText] = useState<string>(
-    (data?.text as string) || '',
-  );
-  const [chunkSize, setChunkSize] = useState<number>(
-    (data?.chunkSize as number) || 500,
-  );
-  const [overlap, setOverlap] = useState<number>(
-    (data?.overlap as number) || 0,
-  );
-
-  useEffect(() => {
-    updateNodeField(id, 'text', text);
-  }, [text, id, updateNodeField]);
-
-  useEffect(() => {
-    updateNodeField(id, 'chunkSize', chunkSize);
-  }, [chunkSize, id, updateNodeField]);
-
-  useEffect(() => {
-    updateNodeField(id, 'overlap', overlap);
-  }, [overlap, id, updateNodeField]);
+  const [text, setText] = useNodeField<string>(id, "text", (data?.text as string) || "");
+  const [chunkSize, setChunkSize] = useNodeField<number>(id, "chunkSize", (data?.chunkSize as number) || 500);
+  const [overlap, setOverlap] = useNodeField<number>(id, "overlap", (data?.overlap as number) || 0);
 
   return (
     <BaseNode
+      id={id}
       title="Chunk Text"
       icon={<Scissors className="size-4" />}
       handles={[
-        { type: 'target', position: Position.Left, id: `${id}-text`, label: 'Text' },
-        { type: 'source', position: Position.Right, id: `${id}-output` },
+        {
+          type: "target",
+          position: Position.Left,
+          id: `${id}-text`,
+          label: "Text",
+        },
+        { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
       selected={selected}
       className="w-64"
@@ -48,13 +34,16 @@ export function ChunkNode({ id, data, selected }: NodeProps) {
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <Label className="text-xs text-indigo-900 font-semibold">Text</Label>
-          <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">Text</span>
+          <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
+            Text
+          </span>
         </div>
         <VariableInput
           id={id}
+          handleId={`${id}-text`}
           value={text}
           onChange={(val) => setText(val)}
-          placeholder='Enter text or use {{variable}}'
+          placeholder="Enter text or use {{variable}}"
           minHeight="min-h-8"
         />
       </div>

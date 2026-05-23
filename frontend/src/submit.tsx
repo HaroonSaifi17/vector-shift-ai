@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useMutation } from '@tanstack/react-query';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -8,10 +8,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { useStore } from './store';
-import { CheckCircle, XCircle, Loader2, Play } from 'lucide-react';
+} from "@/components/ui/dialog";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { useStore } from "./store";
+import { CheckCircle, XCircle, Loader2, Play } from "lucide-react";
 
 type PipelineResult = {
   num_nodes: number;
@@ -20,9 +20,9 @@ type PipelineResult = {
 };
 
 async function parsePipeline(data: { nodes: unknown[]; edges: unknown[] }) {
-  const response = await fetch('http://localhost:8000/pipelines/parse', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const response = await fetch("http://localhost:8000/pipelines/parse", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
   if (!response.ok) {
@@ -56,7 +56,7 @@ export function SubmitButton() {
         ) : (
           <Play className="mr-2 h-4 w-4" aria-hidden="true" />
         )}
-        {mutation.isPending ? 'Analyzing...' : 'Run Pipeline'}
+        {mutation.isPending ? "Analyzing..." : "Run Pipeline"}
       </Button>
 
       <Dialog open={open} onOpenChange={setOpen}>
@@ -71,9 +71,7 @@ export function SubmitButton() {
           {mutation.isError && (
             <Alert variant="destructive">
               <AlertTitle>Error</AlertTitle>
-              <AlertDescription>
-                {mutation.error?.message}
-              </AlertDescription>
+              <AlertDescription>{mutation.error?.message}</AlertDescription>
             </Alert>
           )}
 
@@ -83,7 +81,8 @@ export function SubmitButton() {
                 <CheckCircle className="text-primary" />
                 <AlertTitle>Nodes</AlertTitle>
                 <AlertDescription>
-                  {result.num_nodes} node{result.num_nodes !== 1 ? 's' : ''} in pipeline
+                  {result.num_nodes} node{result.num_nodes !== 1 ? "s" : ""} in
+                  pipeline
                 </AlertDescription>
               </Alert>
 
@@ -91,21 +90,22 @@ export function SubmitButton() {
                 <CheckCircle className="text-primary" />
                 <AlertTitle>Edges</AlertTitle>
                 <AlertDescription>
-                  {result.num_edges} edge{result.num_edges !== 1 ? 's' : ''} in pipeline
+                  {result.num_edges} edge{result.num_edges !== 1 ? "s" : ""} in
+                  pipeline
                 </AlertDescription>
               </Alert>
 
-              <Alert variant={result.is_dag ? 'default' : 'destructive'}>
-                {result.is_dag
-                  ? <CheckCircle className="text-primary" />
-                  : <XCircle />
-                }
+              <Alert variant={result.is_dag ? "default" : "destructive"}>
+                {result.is_dag ? (
+                  <CheckCircle className="text-primary" />
+                ) : (
+                  <XCircle />
+                )}
                 <AlertTitle>Directed Acyclic Graph</AlertTitle>
                 <AlertDescription>
                   {result.is_dag
-                    ? 'Your pipeline is a valid DAG'
-                    : 'Your pipeline contains cycles and is not a DAG'
-                  }
+                    ? "Your pipeline is a valid DAG"
+                    : "Your pipeline contains cycles and is not a DAG"}
                 </AlertDescription>
               </Alert>
             </div>

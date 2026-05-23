@@ -1,23 +1,29 @@
-import { useCallback } from 'react';
-import { ReactFlow, Controls, Background, MiniMap, ConnectionLineType } from '@xyflow/react';
-import type { ReactFlowInstance } from '@xyflow/react';
-import { useStore } from './store';
-import { useShallow } from 'zustand/react/shallow';
-import { InputNode } from './nodes/inputNode';
-import { LLMNode } from './nodes/llmNode';
-import { OutputNode } from './nodes/outputNode';
-import { TextNode } from './nodes/textNode';
-import { NoteNode } from './nodes/noteNode';
-import { CombineNode } from './nodes/combineNode';
-import { ChunkNode } from './nodes/chunkNode';
-import { FilterNode } from './nodes/filterNode';
-import { TimeNode } from './nodes/timeNode';
-import { SummarizerNode } from './nodes/summarizerNode';
-import { TranslatorNode } from './nodes/translatorNode';
-import { CategorizerNode } from './nodes/categorizerNode';
-import { ImageToTextNode } from './nodes/imageToTextNode';
-import { ScraperNode } from './nodes/scraperNode';
-import { DeletableEdge } from './edges/DeletableEdge';
+import { useCallback } from "react";
+import {
+  ReactFlow,
+  Controls,
+  Background,
+  MiniMap,
+  ConnectionLineType,
+} from "@xyflow/react";
+import type { ReactFlowInstance } from "@xyflow/react";
+import { useStore } from "./store";
+import { useShallow } from "zustand/react/shallow";
+import { InputNode } from "./nodes/inputNode";
+import { LLMNode } from "./nodes/llmNode";
+import { OutputNode } from "./nodes/outputNode";
+import { TextNode } from "./nodes/textNode";
+import { NoteNode } from "./nodes/noteNode";
+import { CombineNode } from "./nodes/combineNode";
+import { ChunkNode } from "./nodes/chunkNode";
+import { FilterNode } from "./nodes/filterNode";
+import { TimeNode } from "./nodes/timeNode";
+import { SummarizerNode } from "./nodes/summarizerNode";
+import { TranslatorNode } from "./nodes/translatorNode";
+import { CategorizerNode } from "./nodes/categorizerNode";
+import { ImageToTextNode } from "./nodes/imageToTextNode";
+import { ScraperNode } from "./nodes/scraperNode";
+import { DeletableEdge } from "./edges/DeletableEdge";
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
@@ -56,9 +62,17 @@ const selector = (state: ReturnType<typeof useStore.getState>) => ({
 });
 
 export function PipelineUI() {
-  const { nodes, edges, getNodeID, addNode, onNodesChange, onEdgesChange, onConnect, setReactFlowInstance, reactFlowInstance } = useStore(
-    useShallow(selector),
-  );
+  const {
+    nodes,
+    edges,
+    getNodeID,
+    addNode,
+    onNodesChange,
+    onEdgesChange,
+    onConnect,
+    setReactFlowInstance,
+    reactFlowInstance,
+  } = useStore(useShallow(selector));
 
   const getInitNodeData = (nodeID: string, type: string) => ({
     id: nodeID,
@@ -69,13 +83,13 @@ export function PipelineUI() {
     (event: React.DragEvent<HTMLDivElement>) => {
       event.preventDefault();
 
-      const appDataStr = event.dataTransfer.getData('application/reactflow');
+      const appDataStr = event.dataTransfer.getData("application/reactflow");
       if (!appDataStr) return;
 
       const appData = JSON.parse(appDataStr);
       const type = appData?.nodeType;
 
-      if (typeof type === 'undefined' || !type) return;
+      if (typeof type === "undefined" || !type) return;
 
       const position = reactFlowInstance?.screenToFlowPosition({
         x: event.clientX,
@@ -97,13 +111,16 @@ export function PipelineUI() {
     [reactFlowInstance, getNodeID, addNode],
   );
 
-  const onInit = useCallback((instance: ReactFlowInstance) => {
-    setReactFlowInstance(instance);
-  }, [setReactFlowInstance]);
+  const onInit = useCallback(
+    (instance: ReactFlowInstance) => {
+      setReactFlowInstance(instance);
+    },
+    [setReactFlowInstance],
+  );
 
   const onDragOver = useCallback((event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
-    event.dataTransfer.dropEffect = 'move';
+    event.dataTransfer.dropEffect = "move";
   }, []);
 
   return (
@@ -123,11 +140,11 @@ export function PipelineUI() {
         snapToGrid
         snapGrid={[gridSize, gridSize]}
         defaultEdgeOptions={{
-          type: 'deletable',
-          style: { strokeWidth: 3, stroke: '#818cf8' },
+          type: "deletable",
+          style: { strokeWidth: 3, stroke: "#818cf8" },
         }}
         connectionLineType={ConnectionLineType.Bezier}
-        connectionLineStyle={{ strokeWidth: 3, stroke: '#818cf8' }}
+        connectionLineStyle={{ strokeWidth: 3, stroke: "#818cf8" }}
       >
         <Background color="#aaa" gap={gridSize} />
         <Controls className="pipeline-controls" />

@@ -1,7 +1,7 @@
-import { DraggableNode } from './draggableNode';
-import { SubmitButton } from './submit';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Separator } from '@/components/ui/separator';
+import { DraggableNode } from "./draggableNode";
+import { SubmitButton } from "./submit";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 import {
   LogIn,
   LogOut,
@@ -17,7 +17,7 @@ import {
   Tags,
   Image,
   Globe,
-} from 'lucide-react';
+} from "lucide-react";
 
 export function PipelineToolbar() {
   return (
@@ -26,12 +26,22 @@ export function PipelineToolbar() {
         {/* Upper Header */}
         <div className="flex items-center justify-between px-6 py-2 border-b bg-card">
           <div className="flex items-center gap-8">
-            <span className="text-lg font-bold text-primary tracking-tight">VectorShift AI</span>
+            <span className="text-lg font-bold text-primary tracking-tight">
+              VectorShift AI
+            </span>
             <TabsList className="h-9 px-1 py-1">
-              <TabsTrigger value="sources" className="px-5 text-sm">Sources</TabsTrigger>
-              <TabsTrigger value="ai" className="px-5 text-sm">AI</TabsTrigger>
-              <TabsTrigger value="text" className="px-5 text-sm">Text</TabsTrigger>
-              <TabsTrigger value="tools" className="px-5 text-sm">Tools</TabsTrigger>
+              <TabsTrigger value="sources" className="px-5 text-sm">
+                Sources
+              </TabsTrigger>
+              <TabsTrigger value="ai" className="px-5 text-sm">
+                AI
+              </TabsTrigger>
+              <TabsTrigger value="text" className="px-5 text-sm">
+                Text
+              </TabsTrigger>
+              <TabsTrigger value="tools" className="px-5 text-sm">
+                Tools
+              </TabsTrigger>
             </TabsList>
           </div>
 
@@ -64,11 +74,7 @@ export function PipelineToolbar() {
             />
           </TabsContent>
           <TabsContent value="ai" className="!mt-0 flex gap-2.5 flex-wrap">
-            <DraggableNode
-              type="llm"
-              label="LLM"
-              icon={<Bot size={18} />}
-            />
+            <DraggableNode type="llm" label="LLM" icon={<Bot size={18} />} />
             <DraggableNode
               type="summarizer"
               label="Summarizer"
@@ -86,11 +92,7 @@ export function PipelineToolbar() {
             />
           </TabsContent>
           <TabsContent value="text" className="!mt-0 flex gap-2.5 flex-wrap">
-            <DraggableNode
-              type="text"
-              label="Text"
-              icon={<Type size={18} />}
-            />
+            <DraggableNode type="text" label="Text" icon={<Type size={18} />} />
             <DraggableNode
               type="combine"
               label="Combine"

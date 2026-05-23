@@ -1,6 +1,6 @@
-import type { DragEvent, ReactNode } from 'react';
-import { cn } from '@/lib/utils';
-import { useStore } from './store';
+import type { DragEvent, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { useStore } from "./store";
 
 interface DraggableNodeProps {
   type: string;
@@ -14,8 +14,11 @@ export function DraggableNode({ type, label, icon }: DraggableNodeProps) {
 
   const onDragStart = (event: DragEvent<HTMLDivElement>, nodeType: string) => {
     const appData = { nodeType };
-    event.dataTransfer.setData('application/reactflow', JSON.stringify(appData));
-    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData(
+      "application/reactflow",
+      JSON.stringify(appData),
+    );
+    event.dataTransfer.effectAllowed = "move";
   };
 
   const onClick = () => {
@@ -40,15 +43,17 @@ export function DraggableNode({ type, label, icon }: DraggableNodeProps) {
   return (
     <div
       className={cn(
-        'group flex cursor-grab flex-col items-center justify-center rounded-lg border border-primary/10 bg-card p-2 text-sm font-medium text-foreground shadow-sm transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-md active:scale-95',
-        'h-16 w-20 gap-1.5',
+        "group flex cursor-grab flex-col items-center justify-center rounded-lg border border-primary/10 bg-card p-2 text-sm font-medium text-foreground shadow-sm transition-all hover:border-primary/50 hover:bg-primary/5 hover:shadow-md active:scale-95",
+        "h-16 w-20 gap-1.5",
         type,
       )}
       onDragStart={(event) => onDragStart(event, type)}
       onClick={onClick}
       draggable
     >
-      <div className="text-primary/80 transition-colors group-hover:text-primary">{icon}</div>
+      <div className="text-primary/80 transition-colors group-hover:text-primary">
+        {icon}
+      </div>
       <span className="text-[11px] font-semibold tracking-wide text-foreground/80 transition-colors group-hover:text-primary">
         {label}
       </span>

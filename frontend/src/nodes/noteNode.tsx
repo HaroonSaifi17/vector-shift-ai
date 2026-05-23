@@ -1,21 +1,14 @@
-import { useState, useEffect } from 'react';
-import { BaseNode } from './base-node';
-import type { NodeProps } from '@xyflow/react';
-import { useStore } from '@/store';
-import { StickyNote } from 'lucide-react';
+import { BaseNode } from "./base-node";
+import type { NodeProps } from "@xyflow/react";
+import { useNodeField } from "@/hooks/use-node-field";
+import { StickyNote } from "lucide-react";
 
 export function NoteNode({ id, data, selected }: NodeProps) {
-  const updateNodeField = useStore((s) => s.updateNodeField);
-  const [content, setContent] = useState<string>(
-    (data?.content as string) || '',
-  );
-
-  useEffect(() => {
-    updateNodeField(id, 'content', content);
-  }, [content, id, updateNodeField]);
+  const [content, setContent] = useNodeField<string>(id, "content", (data?.content as string) || "");
 
   return (
     <BaseNode
+      id={id}
       title="Note"
       icon={<StickyNote className="size-4" />}
       selected={selected}

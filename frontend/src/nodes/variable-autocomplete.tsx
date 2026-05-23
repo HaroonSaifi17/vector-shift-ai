@@ -1,6 +1,6 @@
-import type { VariableInfo } from '@/store';
-import { cn } from '@/lib/utils';
-import { VariableIcon } from 'lucide-react';
+import type { VariableInfo } from "@/store";
+import { cn } from "@/lib/utils";
+import { VariableIcon } from "lucide-react";
 
 interface VariableAutocompleteProps {
   filter: string;
@@ -31,10 +31,10 @@ export function VariableAutocomplete({
         <button
           key={variable.handleId}
           className={cn(
-            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-xs/relaxed outline-none transition-colors',
+            "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-xs/relaxed outline-none transition-colors",
             index === safeIndex
-              ? 'bg-indigo-100 text-accent-foreground'
-              : 'text-popover-foreground hover:bg-indigo-100 hover:text-accent-foreground',
+              ? "bg-indigo-100 text-accent-foreground"
+              : "text-popover-foreground hover:bg-indigo-100 hover:text-accent-foreground",
           )}
           onMouseDown={(e) => {
             e.preventDefault();

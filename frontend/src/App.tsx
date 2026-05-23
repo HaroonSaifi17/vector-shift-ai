@@ -1,5 +1,5 @@
-import { PipelineToolbar } from './toolbar';
-import { PipelineUI } from './ui';
+import { PipelineToolbar } from "./toolbar";
+import { PipelineUI } from "./ui";
 
 function App() {
   return (
