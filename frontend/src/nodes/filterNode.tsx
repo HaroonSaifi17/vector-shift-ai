@@ -28,7 +28,6 @@ export function FilterNode({ id, data, selected }: NodeProps) {
           type: "target",
           position: Position.Left,
           id: `${id}-list`,
-          label: "List",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
