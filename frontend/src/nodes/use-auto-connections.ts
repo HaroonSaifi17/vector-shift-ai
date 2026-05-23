@@ -17,10 +17,7 @@ export function useAutoConnections(
     [currentVariablesStr],
   );
 
-  const referencedVars = useMemo(
-    () => extractVariableReferences(text),
-    [text],
-  );
+  const referencedVars = useMemo(() => extractVariableReferences(text), [text]);
 
   const prevConnectionsRef = useRef<
     Record<string, { nodeId: string; handleId: string }>
@@ -30,15 +27,11 @@ export function useAutoConnections(
     if (!targetHandleId) return;
 
     const prev = prevConnectionsRef.current;
-    const currentConns: Record<
-      string,
-      { nodeId: string; handleId: string }
-    > = {};
+    const currentConns: Record<string, { nodeId: string; handleId: string }> =
+      {};
 
     for (const varName of referencedVars) {
-      const match = currentVariables.find(
-        (v) => v.variableName === varName,
-      );
+      const match = currentVariables.find((v) => v.variableName === varName);
       if (match) {
         currentConns[varName] = {
           nodeId: match.nodeId,
@@ -47,7 +40,6 @@ export function useAutoConnections(
       }
     }
 
-    // Remove old/outdated connections
     for (const [varName, prevConn] of Object.entries(prev)) {
       const currConn = currentConns[varName];
       if (
@@ -59,7 +51,6 @@ export function useAutoConnections(
       }
     }
 
-    // Add new/missing connections
     for (const [varName, currConn] of Object.entries(currentConns)) {
       const prevConn = prev[varName];
       if (
@@ -67,15 +58,17 @@ export function useAutoConnections(
         currConn.nodeId !== prevConn.nodeId ||
         currConn.handleId !== prevConn.handleId
       ) {
-        addAutoEdge(
-          currConn.nodeId,
-          currConn.handleId,
-          nodeId,
-          targetHandleId,
-        );
+        addAutoEdge(currConn.nodeId, currConn.handleId, nodeId, targetHandleId);
       }
     }
 
     prevConnectionsRef.current = currentConns;
-  }, [nodeId, targetHandleId, referencedVars, currentVariables, addAutoEdge, removeEdge]);
+  }, [
+    nodeId,
+    targetHandleId,
+    referencedVars,
+    currentVariables,
+    addAutoEdge,
+    removeEdge,
+  ]);
 }

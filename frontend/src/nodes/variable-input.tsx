@@ -13,7 +13,10 @@ const renderHighlightedText = (text: string) => {
     if (part.startsWith("{{") && part.endsWith("}}")) {
       const name = part.slice(2, -2);
       return (
-        <span key={i} className="bg-indigo-100/80 rounded-sm outline outline-1 outline-indigo-200">
+        <span
+          key={i}
+          className="bg-indigo-100/80 rounded-sm outline outline-1 outline-indigo-200"
+        >
           <span className="text-transparent">{"{{"}</span>
           <span className="text-indigo-800">{name}</span>
           <span className="text-transparent">{"}}"}</span>
@@ -157,14 +160,16 @@ export function VariableInput({
 
   return (
     <div className="relative nodrag">
-      <div 
+      <div
         className={`nodrag ${minHeight} w-full rounded-md border border-indigo-100 bg-white text-xs transition-colors focus-within:border-indigo-500 ${className} relative overflow-hidden`}
       >
-        <div 
+        <div
           className="absolute inset-0 px-2 py-1.5 whitespace-pre-wrap break-words pointer-events-none text-slate-800"
           aria-hidden="true"
         >
-          {value ? renderHighlightedText(value) : (
+          {value ? (
+            renderHighlightedText(value)
+          ) : (
             <span className="text-indigo-300">{placeholder}</span>
           )}
         </div>
@@ -184,7 +189,7 @@ export function VariableInput({
             }
           }}
           rows={1}
-          style={{ caretColor: 'black' }}
+          style={{ caretColor: "black" }}
           className="block w-full min-h-full resize-none outline-none bg-transparent text-transparent overflow-hidden m-0 px-2 py-1.5 border-0 text-xs font-[inherit]"
           spellCheck={false}
         />

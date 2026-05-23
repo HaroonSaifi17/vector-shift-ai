@@ -7,8 +7,16 @@ import { Image, Plus, Maximize2 } from "lucide-react";
 import { VariableInput } from "./variable-input";
 
 export function ImageToTextNode({ id, data, selected }: NodeProps) {
-  const [imageSource, setImageSource] = useNodeField<string>(id, "imageSource", (data?.imageSource as string) || "");
-  const [prompt, setPrompt] = useNodeField<string>(id, "prompt", (data?.prompt as string) || "");
+  const [imageSource, setImageSource] = useNodeField<string>(
+    id,
+    "imageSource",
+    (data?.imageSource as string) || "",
+  );
+  const [prompt, setPrompt] = useNodeField<string>(
+    id,
+    "prompt",
+    (data?.prompt as string) || "",
+  );
 
   return (
     <BaseNode
@@ -21,14 +29,12 @@ export function ImageToTextNode({ id, data, selected }: NodeProps) {
           position: Position.Left,
           id: `${id}-image`,
           style: { top: "33%" },
-          label: "Image",
         },
         {
           type: "target",
           position: Position.Left,
           id: `${id}-prompt`,
           style: { top: "66%" },
-          label: "Prompt",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}

@@ -4,7 +4,11 @@ import { useNodeField } from "@/hooks/use-node-field";
 import { StickyNote } from "lucide-react";
 
 export function NoteNode({ id, data, selected }: NodeProps) {
-  const [content, setContent] = useNodeField<string>(id, "content", (data?.content as string) || "");
+  const [content, setContent] = useNodeField<string>(
+    id,
+    "content",
+    (data?.content as string) || "",
+  );
 
   return (
     <BaseNode

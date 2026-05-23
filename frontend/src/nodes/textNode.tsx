@@ -1,29 +1,25 @@
-import { useRef, useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Position } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
 import { BaseNode } from "./base-node";
 import type { HandleConfig } from "./base-node";
 import { Label } from "@/components/ui/label";
-import { useStore, type VariableInfo } from "@/store";
 import { useNodeField } from "@/hooks/use-node-field";
 import { FileText, Wand2, Plus, Maximize2 } from "lucide-react";
 import { VariableInput } from "./variable-input";
 import { extractVariableReferences } from "@/lib/variables";
 
 export function TextNode({ id, data, selected }: NodeProps) {
-  const [currText, setCurrText] = useNodeField<string>(id, "text", (data?.text as string) || "");
-
-  const [variableName, setVariableName] = useNodeField<string>(id, "variableName", (data?.variableName as string) || "text");
-
-  const addAutoEdge = useStore((s) => s.addAutoEdge);
-  const removeAutoEdge = useStore((s) => s.removeAutoEdge);
-
-  const currentVariablesStr = useStore((s) =>
-    JSON.stringify(s.getAvailableVariables(id)),
+  const [currText, setCurrText] = useNodeField<string>(
+    id,
+    "text",
+    (data?.text as string) || "",
   );
-  const currentVariables = useMemo<VariableInfo[]>(
-    () => JSON.parse(currentVariablesStr),
-    [currentVariablesStr],
+
+  const [variableName, setVariableName] = useNodeField<string>(
+    id,
+    "variableName",
+    (data?.variableName as string) || "text",
   );
 
   const referencedVars = useMemo(
@@ -32,77 +28,23 @@ export function TextNode({ id, data, selected }: NodeProps) {
   );
 
   const handles = useMemo(() => {
-    const targetCount = referencedVars.length;
     const result: HandleConfig[] = [
       { type: "source", position: Position.Right, id: `${id}-output` },
+      { type: "target", position: Position.Left, id: `${id}-input` },
     ];
-    for (let i = 0; i < targetCount; i++) {
+    for (let i = 0; i < referencedVars.length; i++) {
       const varName = referencedVars[i];
       result.push({
         type: "target",
         position: Position.Left,
         id: `${id}-var-${varName}`,
         style: {
-          top: `${((i + 1) / (targetCount + 1)) * 100}%`,
+          top: `${((i + 1) / (referencedVars.length + 1)) * 100}%`,
         },
       });
     }
     return result;
   }, [id, referencedVars]);
-
-  const prevConnectionsRef = useRef<
-    Record<string, { nodeId: string; handleId: string }>
-  >({});
-
-  useEffect(() => {
-    const prev = prevConnectionsRef.current;
-    const currentConns: Record<
-      string,
-      { nodeId: string; handleId: string }
-    > = {};
-
-    for (const varName of referencedVars) {
-      const match = currentVariables.find(
-        (v: { variableName: string; nodeId: string; handleId: string }) =>
-          v.variableName === varName,
-      );
-      if (match) {
-        currentConns[varName] = {
-          nodeId: match.nodeId,
-          handleId: match.handleId,
-        };
-      }
-    }
-
-    for (const [varName, prevConn] of Object.entries(prev)) {
-      const currConn = currentConns[varName];
-      if (
-        !currConn ||
-        currConn.nodeId !== prevConn.nodeId ||
-        currConn.handleId !== prevConn.handleId
-      ) {
-        removeAutoEdge(id, `${id}-var-${varName}`);
-      }
-    }
-
-    for (const [varName, currConn] of Object.entries(currentConns)) {
-      const prevConn = prev[varName];
-      if (
-        !prevConn ||
-        currConn.nodeId !== prevConn.nodeId ||
-        currConn.handleId !== prevConn.handleId
-      ) {
-        addAutoEdge(
-          currConn.nodeId,
-          currConn.handleId,
-          id,
-          `${id}-var-${varName}`,
-        );
-      }
-    }
-
-    prevConnectionsRef.current = currentConns;
-  }, [referencedVars, currentVariables, id, addAutoEdge, removeAutoEdge]);
 
   return (
     <BaseNode
@@ -135,6 +77,7 @@ export function TextNode({ id, data, selected }: NodeProps) {
         </div>
         <VariableInput
           id={id}
+          handleId={`${id}-input`}
           value={currText}
           onChange={(val) => setCurrText(val)}
           placeholder='Type "{{" to utilize variables'

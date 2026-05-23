@@ -29,9 +29,21 @@ const LANGUAGES = [
 ];
 
 export function TranslatorNode({ id, data, selected }: NodeProps) {
-  const [text, setText] = useNodeField<string>(id, "text", (data?.text as string) || "");
-  const [sourceLang, setSourceLang] = useNodeField<string>(id, "sourceLang", (data?.sourceLang as string) || "Auto-detect");
-  const [targetLang, setTargetLang] = useNodeField<string>(id, "targetLang", (data?.targetLang as string) || "Spanish");
+  const [text, setText] = useNodeField<string>(
+    id,
+    "text",
+    (data?.text as string) || "",
+  );
+  const [sourceLang, setSourceLang] = useNodeField<string>(
+    id,
+    "sourceLang",
+    (data?.sourceLang as string) || "Auto-detect",
+  );
+  const [targetLang, setTargetLang] = useNodeField<string>(
+    id,
+    "targetLang",
+    (data?.targetLang as string) || "Spanish",
+  );
 
   return (
     <BaseNode
@@ -43,7 +55,6 @@ export function TranslatorNode({ id, data, selected }: NodeProps) {
           type: "target",
           position: Position.Left,
           id: `${id}-text`,
-          label: "Text",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
@@ -59,9 +70,6 @@ export function TranslatorNode({ id, data, selected }: NodeProps) {
           <div className="flex items-center gap-1 text-indigo-500">
             <Plus className="size-3.5" />
             <Maximize2 className="size-3.5" />
-            <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-              Text
-            </span>
           </div>
         </div>
         <VariableInput

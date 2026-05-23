@@ -50,11 +50,18 @@ export function BaseNode({
       )}
       style={style}
     >
-      <div className={cn("flex flex-col p-3 m-2 bg-indigo-50/60 rounded-md border border-indigo-200", (!isMinimized || infoBox) ? "mb-0" : "")}>
+      <div
+        className={cn(
+          "flex flex-col p-3 m-2 bg-indigo-50/60 rounded-md border border-indigo-200",
+          !isMinimized || infoBox ? "mb-0" : "",
+        )}
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="text-indigo-800">{icon}</div>
-            <span className="text-[15px] font-medium text-slate-800">{title}</span>
+            <span className="text-[15px] font-medium text-slate-800">
+              {title}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 text-slate-400">
             <button
@@ -107,7 +114,9 @@ export function BaseNode({
               <span
                 className={cn(
                   "absolute text-[9px] font-bold text-indigo-700/80 pointer-events-none whitespace-nowrap select-none",
-                  handle.type === "target" ? "left-4 top-1/2 -translate-y-1/2" : "right-4 top-1/2 -translate-y-1/2",
+                  handle.type === "target"
+                    ? "left-4 top-1/2 -translate-y-1/2"
+                    : "right-4 top-1/2 -translate-y-1/2",
                 )}
               >
                 {label}

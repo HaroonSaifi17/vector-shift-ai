@@ -191,7 +191,6 @@ export const useStore = create<StoreState>((set, get) => ({
   },
   syncAutoEdges: (targetNodeId, targetHandleId, requiredConnections) => {
     const { edges } = get();
-    // find all current auto edges for this target handle
     const currentAutoEdges = edges.filter(
       (e) =>
         e.target === targetNodeId &&
@@ -199,21 +198,22 @@ export const useStore = create<StoreState>((set, get) => ({
         e.id.startsWith("auto-"),
     );
 
-    // figure out which ones to keep/add and which to remove
     const requiredSet = new Set(
-      requiredConnections.map((c) => `auto-${c.sourceNodeId}-${targetNodeId}-${targetHandleId}`),
+      requiredConnections.map(
+        (c) => `auto-${c.sourceNodeId}-${targetNodeId}-${targetHandleId}`,
+      ),
     );
     const currentSet = new Set(currentAutoEdges.map((e) => e.id));
 
-    const edgesToRemove = currentAutoEdges.filter((e) => !requiredSet.has(e.id)).map(e => e.id);
-    
+    const edgesToRemove = currentAutoEdges
+      .filter((e) => !requiredSet.has(e.id))
+      .map((e) => e.id);
+
     let newEdges = edges.filter((e) => !edgesToRemove.includes(e.id));
-    
-    // add missing required edges
+
     for (const req of requiredConnections) {
       const edgeId = `auto-${req.sourceNodeId}-${targetNodeId}-${targetHandleId}`;
       if (!currentSet.has(edgeId)) {
-        // check if any manual or other auto edge already exists between these specific handles
         const exists = newEdges.some(
           (e) =>
             e.source === req.sourceNodeId &&
@@ -245,7 +245,11 @@ export const useStore = create<StoreState>((set, get) => ({
     set({
       edges: get().edges.filter(
         (e) =>
-          !(e.id.startsWith("auto-") && e.target === targetNodeId && e.targetHandle === targetHandleId),
+          !(
+            e.id.startsWith("auto-") &&
+            e.target === targetNodeId &&
+            e.targetHandle === targetHandleId
+          ),
       ),
     });
   },

@@ -14,8 +14,16 @@ import { VariableInput } from "./variable-input";
 import { useNodeField } from "@/hooks/use-node-field";
 
 export function SummarizerNode({ id, data, selected }: NodeProps) {
-  const [text, setText] = useNodeField(id, "text", (data?.text as string) || "");
-  const [summaryLength, setSummaryLength] = useNodeField(id, "summaryLength", (data?.summaryLength as string) || "Medium");
+  const [text, setText] = useNodeField(
+    id,
+    "text",
+    (data?.text as string) || "",
+  );
+  const [summaryLength, setSummaryLength] = useNodeField(
+    id,
+    "summaryLength",
+    (data?.summaryLength as string) || "Medium",
+  );
 
   return (
     <BaseNode
@@ -27,7 +35,6 @@ export function SummarizerNode({ id, data, selected }: NodeProps) {
           type: "target",
           position: Position.Left,
           id: `${id}-text`,
-          label: "Text",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
@@ -44,9 +51,6 @@ export function SummarizerNode({ id, data, selected }: NodeProps) {
             <Wand2 className="size-3.5" />
             <Plus className="size-3.5" />
             <Maximize2 className="size-3.5" />
-            <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-              Text
-            </span>
           </div>
         </div>
         <VariableInput

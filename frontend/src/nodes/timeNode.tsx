@@ -11,7 +11,11 @@ export function TimeNode({ id, data, selected }: NodeProps) {
   const timeValue = useStore(
     (s) => (s.nodes.find((n) => n.id === id)?.data?.timeValue as string) || "",
   );
-  const [format, setFormat] = useNodeField<string>(id, "format", (data?.format as string) || "ISO");
+  const [format, setFormat] = useNodeField<string>(
+    id,
+    "format",
+    (data?.format as string) || "ISO",
+  );
 
   useEffect(() => {
     const updateTime = () => {

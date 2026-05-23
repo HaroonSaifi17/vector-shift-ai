@@ -7,9 +7,21 @@ import { GitMerge, Plus, Maximize2 } from "lucide-react";
 import { VariableInput } from "./variable-input";
 
 export function CombineNode({ id, data, selected }: NodeProps) {
-  const [delimiter, setDelimiter] = useNodeField<string>(id, "delimiter", (data?.delimiter as string) || "\n");
-  const [textA, setTextA] = useNodeField<string>(id, "textA", (data?.textA as string) || "");
-  const [textB, setTextB] = useNodeField<string>(id, "textB", (data?.textB as string) || "");
+  const [delimiter, setDelimiter] = useNodeField<string>(
+    id,
+    "delimiter",
+    (data?.delimiter as string) || "\n",
+  );
+  const [textA, setTextA] = useNodeField<string>(
+    id,
+    "textA",
+    (data?.textA as string) || "",
+  );
+  const [textB, setTextB] = useNodeField<string>(
+    id,
+    "textB",
+    (data?.textB as string) || "",
+  );
 
   return (
     <BaseNode
@@ -22,14 +34,12 @@ export function CombineNode({ id, data, selected }: NodeProps) {
           position: Position.Left,
           id: `${id}-textA`,
           style: { top: "33%" },
-          label: "Text A",
         },
         {
           type: "target",
           position: Position.Left,
           id: `${id}-textB`,
           style: { top: "66%" },
-          label: "Text B",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}

@@ -7,8 +7,16 @@ import { Filter } from "lucide-react";
 import { VariableInput } from "./variable-input";
 
 export function FilterNode({ id, data, selected }: NodeProps) {
-  const [listSource, setListSource] = useNodeField<string>(id, "listSource", (data?.listSource as string) || "");
-  const [condition, setCondition] = useNodeField<string>(id, "condition", (data?.condition as string) || "");
+  const [listSource, setListSource] = useNodeField<string>(
+    id,
+    "listSource",
+    (data?.listSource as string) || "",
+  );
+  const [condition, setCondition] = useNodeField<string>(
+    id,
+    "condition",
+    (data?.condition as string) || "",
+  );
 
   return (
     <BaseNode

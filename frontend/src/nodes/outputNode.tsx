@@ -14,10 +14,26 @@ import { ArrowLeftRight, Wand2, Plus, Maximize2 } from "lucide-react";
 import { VariableInput } from "./variable-input";
 
 export function OutputNode({ id, data, selected }: NodeProps) {
-  const [currName, setCurrName] = useNodeField<string>(id, "outputName", (data?.outputName as string) || id.replace("customOutput-", "output_"));
-  const [outputType, setOutputType] = useNodeField<string>(id, "outputType", (data?.outputType as string) || "Text");
-  const [outputValue, setOutputValue] = useNodeField<string>(id, "outputValue", (data?.outputValue as string) || "");
-  const [formatOutput, setFormatOutput] = useNodeField<boolean>(id, "formatOutput", (data?.formatOutput as boolean) || false);
+  const [currName, setCurrName] = useNodeField<string>(
+    id,
+    "outputName",
+    (data?.outputName as string) || id.replace("customOutput-", "output_"),
+  );
+  const [outputType, setOutputType] = useNodeField<string>(
+    id,
+    "outputType",
+    (data?.outputType as string) || "Text",
+  );
+  const [outputValue, setOutputValue] = useNodeField<string>(
+    id,
+    "outputValue",
+    (data?.outputValue as string) || "",
+  );
+  const [formatOutput, setFormatOutput] = useNodeField<boolean>(
+    id,
+    "formatOutput",
+    (data?.formatOutput as boolean) || false,
+  );
 
   const toggleFormatOutput = () => setFormatOutput(!formatOutput);
 
@@ -27,9 +43,7 @@ export function OutputNode({ id, data, selected }: NodeProps) {
       title="Output"
       description="Output data of different types from your workflow."
       icon={<ArrowLeftRight className="size-4" />}
-      handles={[
-        { type: "target", position: Position.Left, id: `${id}-value` },
-      ]}
+      handles={[{ type: "target", position: Position.Left, id: `${id}-value` }]}
       selected={selected}
       className="w-80"
     >
@@ -47,26 +61,31 @@ export function OutputNode({ id, data, selected }: NodeProps) {
           </span>
         </div>
         <div className="nodrag">
-        <Select
-          value={outputType}
-          onValueChange={(v) => v !== null && setOutputType(v)}
-        >
-          <SelectTrigger id={`${id}-type`} className="h-8 w-full text-xs bg-white">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="Text">Text</SelectItem>
-            <SelectItem value="File">File</SelectItem>
-            <SelectItem value="Image">Image</SelectItem>
-            <SelectItem value="Audio">Audio</SelectItem>
-            <SelectItem value="Video">Video</SelectItem>
-          </SelectContent>
-        </Select>
+          <Select
+            value={outputType}
+            onValueChange={(v) => v !== null && setOutputType(v)}
+          >
+            <SelectTrigger
+              id={`${id}-type`}
+              className="h-8 w-full text-xs bg-white"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Text">Text</SelectItem>
+              <SelectItem value="File">File</SelectItem>
+              <SelectItem value="Image">Image</SelectItem>
+              <SelectItem value="Audio">Audio</SelectItem>
+              <SelectItem value="Video">Video</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
       <div className="space-y-1.5 ">
         <div className="flex items-center justify-between">
-          <Label className="text-xs font-semibold text-slate-700">Output *</Label>
+          <Label className="text-xs font-semibold text-slate-700">
+            Output *
+          </Label>
           <div className="flex items-center gap-2 text-slate-400">
             <Wand2 className="size-3.5 hover:text-indigo-500 cursor-pointer transition-colors" />
             <Plus className="size-3.5 hover:text-indigo-500 cursor-pointer transition-colors" />
@@ -86,7 +105,9 @@ export function OutputNode({ id, data, selected }: NodeProps) {
         />
       </div>
       <div className="flex items-center justify-between ">
-        <Label className="text-xs font-semibold text-slate-700">Format output</Label>
+        <Label className="text-xs font-semibold text-slate-700">
+          Format output
+        </Label>
         <div
           className="flex items-center gap-2 nodrag"
           onClick={toggleFormatOutput}

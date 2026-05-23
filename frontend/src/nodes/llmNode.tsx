@@ -14,10 +14,26 @@ import { useNodeField } from "@/hooks/use-node-field";
 import { VariableInput } from "./variable-input";
 
 export function LLMNode({ id, data, selected }: NodeProps) {
-  const [model, setModel] = useNodeField<string>(id, "model", (data?.model as string) || "gpt-5.4");
-  const [system, setSystem] = useNodeField<string>(id, "system", (data?.system as string) || "");
-  const [prompt, setPrompt] = useNodeField<string>(id, "prompt", (data?.prompt as string) || "");
-  const [usePersonalApiKey, setUsePersonalApiKey] = useNodeField<boolean>(id, "usePersonalApiKey", (data?.usePersonalApiKey as boolean) || false);
+  const [model, setModel] = useNodeField<string>(
+    id,
+    "model",
+    (data?.model as string) || "gpt-5.4",
+  );
+  const [system, setSystem] = useNodeField<string>(
+    id,
+    "system",
+    (data?.system as string) || "",
+  );
+  const [prompt, setPrompt] = useNodeField<string>(
+    id,
+    "prompt",
+    (data?.prompt as string) || "",
+  );
+  const [usePersonalApiKey, setUsePersonalApiKey] = useNodeField<boolean>(
+    id,
+    "usePersonalApiKey",
+    (data?.usePersonalApiKey as boolean) || false,
+  );
 
   const toggleApiKey = () => setUsePersonalApiKey(!usePersonalApiKey);
 

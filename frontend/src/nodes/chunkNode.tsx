@@ -7,9 +7,21 @@ import { Scissors } from "lucide-react";
 import { VariableInput } from "./variable-input";
 
 export function ChunkNode({ id, data, selected }: NodeProps) {
-  const [text, setText] = useNodeField<string>(id, "text", (data?.text as string) || "");
-  const [chunkSize, setChunkSize] = useNodeField<number>(id, "chunkSize", (data?.chunkSize as number) || 500);
-  const [overlap, setOverlap] = useNodeField<number>(id, "overlap", (data?.overlap as number) || 0);
+  const [text, setText] = useNodeField<string>(
+    id,
+    "text",
+    (data?.text as string) || "",
+  );
+  const [chunkSize, setChunkSize] = useNodeField<number>(
+    id,
+    "chunkSize",
+    (data?.chunkSize as number) || 500,
+  );
+  const [overlap, setOverlap] = useNodeField<number>(
+    id,
+    "overlap",
+    (data?.overlap as number) || 0,
+  );
 
   return (
     <BaseNode
@@ -21,7 +33,6 @@ export function ChunkNode({ id, data, selected }: NodeProps) {
           type: "target",
           position: Position.Left,
           id: `${id}-text`,
-          label: "Text",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
@@ -34,9 +45,6 @@ export function ChunkNode({ id, data, selected }: NodeProps) {
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
           <Label className="text-xs text-indigo-900 font-semibold">Text</Label>
-          <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700">
-            Text
-          </span>
         </div>
         <VariableInput
           id={id}

@@ -13,8 +13,16 @@ import { useNodeField } from "@/hooks/use-node-field";
 import { ArrowRightLeft, Lightbulb } from "lucide-react";
 
 export function InputNode({ id, data, selected }: NodeProps) {
-  const [currName, setCurrName] = useNodeField<string>(id, "inputName", (data?.inputName as string) || id.replace("customInput-", "input_"));
-  const [inputType, setInputType] = useNodeField<string>(id, "inputType", (data?.inputType as string) || "Text");
+  const [currName, setCurrName] = useNodeField<string>(
+    id,
+    "inputName",
+    (data?.inputName as string) || id.replace("customInput-", "input_"),
+  );
+  const [inputType, setInputType] = useNodeField<string>(
+    id,
+    "inputType",
+    (data?.inputType as string) || "Text",
+  );
 
   const suggestionBox = (
     <div className="rounded-md border border-indigo-100 bg-indigo-50/50 p-2.5 text-xs text-indigo-900">
@@ -56,21 +64,24 @@ export function InputNode({ id, data, selected }: NodeProps) {
           </span>
         </div>
         <div className="nodrag">
-        <Select
-          value={inputType}
-          onValueChange={(v) => v !== null && setInputType(v)}
-        >
-          <SelectTrigger id={`${id}-type`} className="h-8 w-full text-xs bg-white">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="Text">Text</SelectItem>
-            <SelectItem value="File">File</SelectItem>
-            <SelectItem value="Image">Image</SelectItem>
-            <SelectItem value="Audio">Audio</SelectItem>
-            <SelectItem value="Video">Video</SelectItem>
-          </SelectContent>
-        </Select>
+          <Select
+            value={inputType}
+            onValueChange={(v) => v !== null && setInputType(v)}
+          >
+            <SelectTrigger
+              id={`${id}-type`}
+              className="h-8 w-full text-xs bg-white"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Text">Text</SelectItem>
+              <SelectItem value="File">File</SelectItem>
+              <SelectItem value="Image">Image</SelectItem>
+              <SelectItem value="Audio">Audio</SelectItem>
+              <SelectItem value="Video">Video</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
       </div>
     </BaseNode>

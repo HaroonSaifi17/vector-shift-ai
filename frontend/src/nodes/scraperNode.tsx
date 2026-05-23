@@ -19,7 +19,6 @@ export function ScraperNode({ id, data, selected }: NodeProps) {
           type: "target",
           position: Position.Left,
           id: `${id}-url`,
-          label: "URL",
         },
         { type: "source", position: Position.Right, id: `${id}-output` },
       ]}
