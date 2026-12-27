@@ -20,12 +20,13 @@ type PipelineResult = {
 };
 
 async function parsePipeline(data: { nodes: unknown[]; edges: unknown[] }) {
-  const response = await fetch("http://localhost:8000/pipelines/parse", {
+  const response = await fetch(new URL("/pipelines/parse", import.meta.env.VITE_API_URL || "http://localhost:8000"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   });
   if (!response.ok) {
+    if (response.status === 422) throw new Error("Check for duplicate nodes or disconnected edge endpoints.");
     throw new Error(`Request failed with status ${response.status}`);
   }
   return response.json() as Promise<PipelineResult>;
